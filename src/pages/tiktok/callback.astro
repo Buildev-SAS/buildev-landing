@@ -1,0 +1,160 @@
+---
+// Redirect URI del Login Kit de TikTok para Buildev Shorts, la herramienta interna que publica los videos de
+// BUILDEV. TikTok devuelve aquí ?code=...&state=... después de autorizar; la página solo muestra el código para
+// copiarlo en el agente, que lo canjea con su client secret. No envía nada a ningún servidor.
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../../components/Logo.astro';
+import Stripes from '../../components/Stripes.astro';
+---
+
+<Layout title="Conexión con TikTok | BUILDEV" noindex>
+  <main class="callback">
+    <Stripes class="callback__stripes" />
+    <div class="callback__box">
+      <a href="/" aria-label="BUILDEV, ir al inicio"><Logo variant="dark" /></a>
+
+      <div data-state="loading">
+        <h1>Conexión con TikTok</h1>
+        <p>Leyendo la respuesta de TikTok…</p>
+      </div>
+
+      <div data-state="ok" hidden>
+        <h1>Autorización recibida</h1>
+        <p>Copia este código y pégalo en el agente Buildev Shorts. Vence en pocos minutos.</p>
+        <label class="callback__label" for="tiktok-code">Código de autorización</label>
+        <textarea id="tiktok-code" class="callback__code" readonly rows="3"></textarea>
+        <p class="callback__state" hidden>Estado (state): <code id="tiktok-state"></code></p>
+        <button type="button" class="btn btn--primary" id="tiktok-copy">Copiar código</button>
+      </div>
+
+      <div data-state="error" hidden>
+        <h1>No se completó la conexión</h1>
+        <p id="tiktok-error">TikTok no devolvió un código de autorización.</p>
+        <p class="callback__hint">Vuelve al agente e inicia la conexión otra vez.</p>
+      </div>
+
+      <div data-state="empty" hidden>
+        <h1>Conexión con TikTok</h1>
+        <p>
+          Esta página recibe la autorización de TikTok para las herramientas internas de BUILDEV. No hay nada que hacer
+          aquí si llegaste directamente.
+        </p>
+        <a href="/" class="btn btn--primary">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const state = params.get('state');
+  const error = params.get('error');
+  const errorDescription = params.get('error_description');
+
+  const show = (name: string) => {
+    document.querySelectorAll<HTMLElement>('[data-state]').forEach((el) => {
+      el.hidden = el.dataset.state !== name;
+    });
+  };
+
+  if (code) {
+    const field = document.getElementById('tiktok-code') as HTMLTextAreaElement;
+    field.value = code;
+    if (state) {
+      document.getElementById('tiktok-state')!.textContent = state;
+      document.querySelector<HTMLElement>('.callback__state')!.hidden = false;
+    }
+    const button = document.getElementById('tiktok-copy') as HTMLButtonElement;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        field.select();
+        document.execCommand('copy');
+      }
+      button.textContent = 'Copiado ✓';
+      setTimeout(() => (button.textContent = 'Copiar código'), 2000);
+    });
+    show('ok');
+  } else if (error) {
+    document.getElementById('tiktok-error')!.textContent = `TikTok respondió: ${errorDescription || error}`;
+    show('error');
+  } else {
+    show('empty');
+  }
+
+  // Quita el código de la barra de direcciones para que no quede en el historial del navegador.
+  if (code || error) history.replaceState(null, '', window.location.pathname);
+</script>
+
+<style>
+  .callback {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 40px 20px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--c-ink-900), var(--c-ink));
+    color: #fff;
+    text-align: center;
+  }
+  .callback :global(.callback__stripes) {
+    position: absolute;
+    right: -120px;
+    bottom: -60px;
+    width: 640px;
+    height: auto;
+    opacity: 0.18;
+  }
+  .callback__box {
+    position: relative;
+    width: min(560px, 100%);
+    font-size: 16px;
+  }
+  .callback__box > div {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    margin-top: 28px;
+  }
+  /* `display: grid` le gana al atributo hidden: sin esto se verían todos los estados a la vez. */
+  .callback__box [hidden] {
+    display: none;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.3rem);
+  }
+  p {
+    color: rgb(255 255 255 / 0.75);
+  }
+  .callback__label {
+    justify-self: start;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .callback__code {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 12px;
+    background: rgb(0 0 0 / 0.25);
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.9rem;
+    resize: none;
+    overflow-wrap: anywhere;
+  }
+  .callback__state {
+    font-size: 0.85rem;
+  }
+  .callback__state code {
+    overflow-wrap: anywhere;
+  }
+  .callback__hint {
+    font-size: 0.9rem;
+  }
+</style>

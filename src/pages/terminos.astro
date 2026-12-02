@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Stripes from '../components/Stripes.astro';
+import { site, termsVersion } from '../data/site';
+
+// La fecha se cambia en src/data/site.ts (termsVersion), no aquí.
+const since = new Date(`${termsVersion}T12:00:00Z`).toLocaleDateString('es-CO', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const { legal } = site;
+---
+
+<Layout
+  title={`Términos del servicio | ${site.name}`}
+  description="Condiciones de uso de buildev.co, de su contenido y de las herramientas con las que BUILDEV publica en sus redes sociales."
+>
+  <Header />
+  <main>
+    <section class="legal-hero">
+      <Stripes class="legal-hero__stripes" />
+      <div class="container">
+        <span class="eyebrow">Legal</span>
+        <h1>Términos del servicio</h1>
+        <p class="legal-hero__date">Vigentes desde el {since}</p>
+      </div>
+    </section>
+
+    <article class="container legal">
+      <p>
+        Estos términos regulan el uso de <strong>buildev.co</strong>, del contenido que BUILDEV publica en este sitio
+        y en sus redes sociales, y de las herramientas internas con las que lo publica. Al usar el sitio aceptas estos
+        términos. Si no estás de acuerdo, por favor no lo uses.
+      </p>
+
+      <h2>1. Quiénes somos</h2>
+      <ul>
+        <li><strong>Razón social:</strong> {legal.name}</li>
+        <li><strong>NIT:</strong> {legal.nit}</li>
+        <li><strong>Domicilio:</strong> {legal.domicile}</li>
+        <li><strong>Dirección:</strong> {legal.address}</li>
+        <li>
+          <strong>Correo:</strong> <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+      </ul>
+
+      <h2>2. Qué ofrece este sitio</h2>
+      <p>
+        buildev.co presenta los servicios y productos de BUILDEV, publica artículos y guías sobre tecnología y permite
+        contactarnos. Usar el sitio es gratis y no requiere crear una cuenta.
+      </p>
+      <p>
+        Los proyectos de software que contrates con BUILDEV se rigen por la propuesta o el contrato que firmemos para
+        cada caso, no por estos términos. Si hay diferencias, prevalece ese documento.
+      </p>
+
+      <h2>3. Uso permitido</h2>
+      <p>Puedes navegar el sitio, leer su contenido y compartir sus enlaces. No está permitido:</p>
+      <ul>
+        <li>Usar el sitio para actividades ilegales o para enviar información falsa a través del formulario.</li>
+        <li>Intentar acceder sin autorización a los sistemas de BUILDEV o afectar su funcionamiento.</li>
+        <li>Enviar mensajes automáticos o masivos (spam) por el formulario, el correo o WhatsApp.</li>
+      </ul>
+
+      <h2>4. Contenido y propiedad intelectual</h2>
+      <p>
+        Los textos, imágenes, videos, logos y diseños de este sitio y de las cuentas de BUILDEV en redes sociales son
+        de BUILDEV o se usan con autorización. Puedes citar fragmentos de nuestros artículos indicando la fuente y
+        enlazando al original. Para cualquier otro uso, escríbenos.
+      </p>
+      <p>
+        Las marcas de terceros que mencionamos, como nombres de empresas o productos en nuestros artículos, pertenecen a
+        sus dueños y se citan solo con fines informativos.
+      </p>
+
+      <h2>5. Carácter informativo del contenido</h2>
+      <p>
+        Nuestros artículos, guías y videos explican noticias y temas de tecnología con la opinión del equipo de
+        BUILDEV. Procuramos que sean precisos y citamos nuestras fuentes, pero son informativos: no reemplazan una
+        asesoría técnica, legal o de seguridad para el caso concreto de tu empresa.
+      </p>
+
+      <h2>6. Publicación en redes sociales</h2>
+      <p>
+        BUILDEV publica su contenido en sus cuentas oficiales de YouTube, TikTok, LinkedIn y otras redes. Para hacerlo
+        usa herramientas internas propias, como <strong>Buildev Shorts</strong>, que se conectan a las APIs oficiales
+        de esas plataformas.
+      </p>
+      <ul>
+        <li>
+          Estas herramientas son de uso exclusivo del equipo de BUILDEV y solo publican en las cuentas de BUILDEV, con
+          la autorización expresa de quien administra cada cuenta.
+        </li>
+        <li>
+          Solo piden los permisos necesarios para publicar videos y leer la información básica de la cuenta. No leen
+          mensajes, seguidores ni datos de otros usuarios.
+        </li>
+        <li>
+          La autorización se puede revocar en cualquier momento desde la configuración de seguridad de cada plataforma.
+        </li>
+        <li>
+          El uso de cada red se rige además por sus propios términos, como los
+          <a href="https://www.tiktok.com/legal/terms-of-service" target="_blank" rel="noopener"
+            >Términos de servicio de TikTok</a
+          > y los
+          <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Términos del servicio de YouTube</a>.
+        </li>
+      </ul>
+      <p>
+        El tratamiento de datos en estas herramientas se explica en nuestra
+        <a href="/privacidad/">política de privacidad</a>.
+      </p>
+
+      <h2>7. Enlaces a otros sitios</h2>
+      <p>
+        El sitio enlaza a fuentes externas, a redes sociales y a nuestros productos (Rentablo, Agendorio y Loyenta), que
+        tienen sus propios términos. BUILDEV no controla el contenido de sitios de terceros ni responde por él.
+      </p>
+
+      <h2>8. Disponibilidad y responsabilidad</h2>
+      <p>
+        Hacemos lo posible para que el sitio esté disponible y funcione bien, pero puede tener interrupciones o errores.
+        En la medida en que la ley lo permita, BUILDEV no responde por daños derivados de usar el sitio o de decisiones
+        tomadas solo con base en su contenido informativo. Nada en estos términos limita los derechos que te reconoce
+        la ley colombiana, incluido el Estatuto del Consumidor cuando aplique.
+      </p>
+
+      <h2>9. Privacidad</h2>
+      <p>
+        Los datos personales que recibimos se tratan según nuestra
+        <a href="/privacidad/">política de privacidad</a>, conforme a la Ley 1581 de 2012.
+      </p>
+
+      <h2>10. Cambios</h2>
+      <p>
+        Podemos actualizar estos términos. Publicaremos aquí la nueva versión con su fecha de vigencia. Si sigues usando
+        el sitio después de un cambio, se entiende que aceptas la nueva versión.
+      </p>
+
+      <h2>11. Ley aplicable</h2>
+      <p>
+        Estos términos se rigen por las leyes de la República de Colombia. Cualquier diferencia se intentará resolver
+        primero de forma directa escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>. Si no es posible,
+        será competencia de los jueces de Cali, Colombia.
+      </p>
+
+      <h2>12. Contacto</h2>
+      <p>
+        Si tienes preguntas sobre estos términos, escríbenos a <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* Mismo diseño que /privacidad. */
+  .legal-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--c-ink-900) 0%, var(--c-ink) 100%);
+    color: #fff;
+    padding-top: calc(var(--header-h) + clamp(40px, 6vw, 72px));
+    padding-bottom: clamp(40px, 6vw, 64px);
+  }
+  .legal-hero :global(.legal-hero__stripes) {
+    position: absolute;
+    right: -120px;
+    bottom: -60px;
+    width: min(560px, 80vw);
+    height: auto;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .legal-hero .container {
+    position: relative;
+  }
+  .legal-hero h1 {
+    margin-top: 14px;
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .legal-hero__date {
+    margin-top: 12px;
+    color: rgb(255 255 255 / 0.7);
+    font-size: 0.92rem;
+  }
+
+  .legal {
+    max-width: calc(68ch + 40px);
+    padding-block: clamp(48px, 7vw, 80px);
+    font-size: 1.02rem;
+  }
+  .legal h2 {
+    margin-top: 40px;
+    font-size: 1.3rem;
+  }
+  .legal p,
+  .legal ul {
+    margin-top: 12px;
+    color: var(--c-ink);
+  }
+  .legal ul {
+    padding-left: 1.2em;
+  }
+  .legal li + li {
+    margin-top: 6px;
+  }
+  .legal a {
+    color: var(--c-blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .legal a:hover {
+    color: var(--c-ink);
+  }
+</style>

@@ -68,7 +68,11 @@ const socialIcons: Record<string, string> = {
   </div>
 
   <div class="container footer__bottom">
-    <span>© {year} BUILDEV. {t.rights} · <a href={paths.privacy[lang]}>{t.privacy}</a></span>
+    <span
+      >© {year} BUILDEV. {t.rights} · <a href={paths.privacy[lang]}>{t.privacy}</a>
+      {/* Los términos solo existen en español. */}
+      {lang === 'es' && <> · <a href="/terminos/">Términos</a></>}
+    </span>
     <span>Software Solutions &amp; Innovation</span>
   </div>
 </footer>

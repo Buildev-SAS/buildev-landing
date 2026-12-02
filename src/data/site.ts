@@ -28,4 +28,7 @@ export const site = {
 // en español y en inglés. El formulario de contacto la guarda con cada autorización como prueba de la
 // versión aceptada. Revisa la política al menos una vez al año, o antes si cambia un proveedor, un país
 // de alojamiento o una finalidad.
-export const privacyVersion = '2026-11-10';
+export const privacyVersion = '2026-12-02';
+
+// Fecha desde la que rigen los términos del servicio (AAAA-MM-DD). Cámbiala cada vez que cambie su texto.
+export const termsVersion = '2026-12-02';
