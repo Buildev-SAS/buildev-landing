@@ -9,13 +9,14 @@ import { getLang } from '../../i18n';
 // Pila: inventario, ventas, caja y costos de marca blanca. Diseño de la plataforma (pila/src/app/globals.css):
 // verde bosque, lima de énfasis, marfil cálido, «hoja enmarcada» sin sombra y Fira Sans.
 const lang = getLang(Astro.url);
+const play = 'https://play.google.com/store/apps/details?id=co.buildev.pila';
 
 const copy = {
   es: {
     tag: 'Plataforma web · App móvil',
     lead: 'Inventario, ventas, caja y costos para negocios que producen y venden: tostadoras de café, panaderías, talleres y tiendas. Cada venta descuenta el inventario sola, la caja se cuadra con arqueo y el balance del mes dice si ganaste o perdiste.',
     visit: 'Visitar pila.buildev.co',
-    soon: 'Muy pronto en Google Play',
+    playAlt: 'Descargar en Google Play',
     tabsAria: 'Pantallas de Pila',
     tabHome: 'Inicio',
     tabSale: 'Nueva venta',
@@ -44,7 +45,7 @@ const copy = {
     tag: 'Web platform · Mobile app',
     lead: 'Inventory, sales, cash and costs for businesses that make and sell: coffee roasters, bakeries, workshops and shops. Every sale updates the inventory on its own, the till is balanced with a cash count and the monthly report tells you whether you made or lost money.',
     visit: 'Visit pila.buildev.co',
-    soon: 'Coming soon to Google Play',
+    playAlt: 'Get it on Google Play',
     tabsAria: 'Pila screens',
     tabHome: 'Home',
     tabSale: 'New sale',
@@ -130,11 +131,10 @@ const saleTotal = products.reduce((s, p) => s + p.price * p.qty, 0);
       <a href="https://pila.buildev.co" target="_blank" rel="noopener" class="btn btn--primary">
         {copy.visit} <Icon name="external" size={17} />
       </a>
-      <!-- Cuando la app esté publicada, cambiar por el sello de Google Play con el enlace (como en Rentablo). -->
-      <span class="pl-soon">
-        <Icon name="phone" size={16} />
-        {copy.soon}
-      </span>
+      <!-- Sello de Google Play, el mismo de Rentablo. -->
+      <a href={play} target="_blank" rel="noopener" class="pl-play">
+        <img src="/rentablo/google-play.png" alt={copy.playAlt} width="646" height="250" />
+      </a>
     </div>
   </div>
 
@@ -348,26 +348,22 @@ const saleTotal = products.reduce((s, p) => s + p.price * p.qty, 0);
   .showcase--pila .showcase__list :global(svg) {
     color: var(--pl-lime);
   }
-  /* Sello «Muy pronto en Google Play»: mismo alto que el botón, con borde punteado lima. */
-  .pl-soon {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 10px 20px;
-    border-radius: 999px;
-    border: 1px dashed rgb(199 244 71 / 0.45);
-    color: rgb(255 255 255 / 0.85);
-    font-size: 0.86rem;
-    font-weight: 600;
+  /* Sello de Google Play: mismo alto que el botón, como en Rentablo. */
+  .pl-play {
+    border-radius: 10px;
+    transition: transform 0.2s ease;
   }
-  .pl-soon :global(svg) {
-    color: var(--pl-lime);
+  .pl-play:hover {
+    transform: translateY(-2px);
+  }
+  .pl-play img {
+    display: block;
+    height: 52px;
+    width: auto;
   }
   @media (max-width: 480px) {
-    .pl-soon {
-      width: 100%;
-      justify-content: center;
+    .pl-play {
+      margin-inline: auto;
     }
   }
   .showcase--pila .showcase__visual {
@@ -697,6 +693,7 @@ const saleTotal = products.reduce((s, p) => s + p.price * p.qty, 0);
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .pl-play,
     .pl__view,
     .pl__products li {
       transition: none;
