@@ -35,6 +35,9 @@ export const GET: APIRoute = async () => {
 
 - [Agendorio](https://agendorio.buildev.co): plataforma SaaS de agendamiento en línea con WhatsApp para barberías, salones de belleza, consultorios, gimnasios y estudios.
 - [Rentablo](https://rentablo.buildev.co): app móvil Android que reparte cada venta entre insumos, sueldo y utilidad para independientes y negocios de servicios.
+- [OdontoVoz](https://odontovoz.buildev.co): plataforma SaaS de historia clínica por voz para consultorios odontológicos: el odontólogo dicta, OdontoVoz transcribe, marca el odontograma y arma la historia para aprobarla y firmarla.
+- [Ciolix](https://ciolix.buildev.co): plataforma SaaS que automatiza la causación contable de compras: trae las facturas electrónicas de la DIAN, sugiere las cuentas del PUC con IA y genera el archivo de importación para SIIGO.
+- [Pila](https://pila.buildev.co): plataforma web y app móvil de inventario, ventas, caja y costos de marca blanca para negocios que producen y venden.
 
 ## Guías
 

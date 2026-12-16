@@ -1,0 +1,866 @@
+---
+import Icon from '../Icon.astro';
+import '@fontsource-variable/plus-jakarta-sans';
+import { getLang } from '../../i18n';
+
+// OdontoVoz: historia clínica odontológica por voz. Diseño «Serena minimal» de la plataforma
+// (odontovoz/DESIGN.md): azul marino de marca, azul de acción, coral solo para la voz y Plus Jakarta Sans.
+const lang = getLang(Astro.url);
+
+const copy = {
+  es: {
+    tag: 'Plataforma SaaS · Odontología',
+    lead: 'Historia clínica por voz para consultorios odontológicos. El odontólogo dicta durante la consulta y OdontoVoz transcribe, marca el odontograma y arma la historia; él la revisa, la aprueba y la firma, y el PDF sale listo para el paciente.',
+    visit: 'Visitar odontovoz.buildev.co',
+    tabsAria: 'Pantallas de OdontoVoz',
+    tabDictado: 'Dictado',
+    tabHistoria: 'Historia clínica',
+    patient: 'Laura Méndez',
+    visit_: 'Consulta · 10:30 a. m.',
+    listening: 'Escuchando',
+    ready: 'Lista para aprobar',
+    dictate: 'Dictar',
+    dictateAria: 'Ver cómo se dicta la consulta',
+    line1: 'Paciente refiere sensibilidad al frío en el lado izquierdo.',
+    line2: 'Caries oclusal en la 36. Se hace resina compuesta.',
+    quadrant: 'Odontograma · cuadrante 3',
+    legendNow: 'Dictado ahora',
+    legendPrev: 'Tratamiento previo',
+    finding: 'Caries oclusal',
+    tooth: 'Diente',
+    docTitle: 'Historia clínica',
+    docDate: '14 dic · Dr. Andrés Rojas',
+    rows: [
+      ['Motivo', 'Sensibilidad al frío'],
+      ['Hallazgo', 'Caries oclusal · diente 36'],
+      ['Procedimiento', 'Resina compuesta'],
+      ['Valor', '$ 180.000'],
+    ],
+    signed: 'Aprobada y firmada',
+    hash: 'Huella SHA-256',
+    sendPdf: 'Enviar PDF',
+    charge: 'Cobrar',
+    nav: ['Consultas', 'Agenda', 'Pacientes', 'Caja'],
+  },
+  en: {
+    tag: 'SaaS platform · Dentistry',
+    lead: 'Voice-driven clinical records for dental practices. The dentist dictates during the appointment and OdontoVoz transcribes, fills in the dental chart and drafts the record; the dentist reviews, approves and signs it, and the PDF is ready for the patient.',
+    visit: 'Visit odontovoz.buildev.co',
+    tabsAria: 'OdontoVoz screens',
+    tabDictado: 'Dictation',
+    tabHistoria: 'Clinical record',
+    patient: 'Laura Méndez',
+    visit_: 'Appointment · 10:30 AM',
+    listening: 'Listening',
+    ready: 'Ready to approve',
+    dictate: 'Dictate',
+    dictateAria: 'See how the appointment is dictated',
+    line1: 'Patient reports cold sensitivity on the left side.',
+    line2: 'Occlusal caries on 36. Composite resin placed.',
+    quadrant: 'Dental chart · quadrant 3',
+    legendNow: 'Dictated now',
+    legendPrev: 'Previous treatment',
+    finding: 'Occlusal caries',
+    tooth: 'Tooth',
+    docTitle: 'Clinical record',
+    docDate: 'Dec 14 · Dr. Andrés Rojas',
+    rows: [
+      ['Reason', 'Cold sensitivity'],
+      ['Finding', 'Occlusal caries · tooth 36'],
+      ['Procedure', 'Composite resin'],
+      ['Fee', '$180,000 COP'],
+    ],
+    signed: 'Approved and signed',
+    hash: 'SHA-256 fingerprint',
+    sendPdf: 'Send PDF',
+    charge: 'Charge',
+    nav: ['Visits', 'Calendar', 'Patients', 'Cash'],
+  },
+}[lang];
+
+const features = {
+  es: [
+    'Dictado por voz que arma la historia clínica',
+    'Odontograma que se marca con lo que dictas',
+    'Historias firmadas e inmutables, con PDF para el paciente',
+    'Cobro en una sola ventana y cuadre de la caja del día',
+    'Equipo con permisos: odontólogo, recepción y asistente',
+    'Varios consultorios y sedes en la misma cuenta',
+  ],
+  en: [
+    'Voice dictation that drafts the clinical record',
+    'Dental chart filled in from what you dictate',
+    'Signed, immutable records with a PDF for the patient',
+    'One-window checkout and daily cash reconciliation',
+    'Team roles: dentist, front desk and assistant',
+    'Several practices and locations in one account',
+  ],
+}[lang];
+
+// Cuadrante 3 (inferior izquierdo): la 36 es la que se dicta; la 37 ya tenía una resina.
+const teeth = [31, 32, 33, 34, 35, 36, 37, 38];
+const navIcons = ['mic', 'calendar', 'users', 'dollar'] as const;
+// Barras de la onda de voz: alturas fijas para que no salte entre renders.
+const wave = [30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 75, 40, 85, 55, 30, 65, 90, 45, 70, 35];
+---
+
+<article class="showcase showcase--odontovoz">
+  <div class="showcase__copy">
+    <span class="showcase__tag"><Icon name="mic" size={16} /> {copy.tag}</span>
+    <h3 class="showcase__brand">
+      <img src="/odontovoz-white.webp" alt="OdontoVoz" width="776" height="148" />
+    </h3>
+    <p class="showcase__lead">
+      {copy.lead}
+    </p>
+    <ul class="showcase__list">
+      {
+        features.map((f) => (
+          <li>
+            <Icon name="check" size={18} /> {f}
+          </li>
+        ))
+      }
+    </ul>
+    <a href="https://odontovoz.buildev.co" target="_blank" rel="noopener" class="btn btn--primary">
+      {copy.visit} <Icon name="external" size={17} />
+    </a>
+  </div>
+
+  <div class="showcase__visual" data-odontovoz>
+    <div class="mock-tabs" role="group" aria-label={copy.tabsAria} data-ov-tabs>
+      <button type="button" data-view="dictado" aria-pressed="true">
+        <Icon name="mic" size={15} /> {copy.tabDictado}
+      </button>
+      <button type="button" data-view="historia" aria-pressed="false">
+        <Icon name="file" size={15} /> {copy.tabHistoria}
+      </button>
+    </div>
+
+    <div class="ov">
+      <nav class="ov__rail" aria-hidden="true">
+        <img class="ov__mark" src="/odontovoz-isotipo.webp" alt="" width="65" height="64" />
+        {
+          navIcons.map((name, i) => (
+            <span class:list={['ov__nav', { 'is-active': i === 0 }]} title={copy.nav[i]}>
+              <Icon name={name} size={17} />
+            </span>
+          ))
+        }
+      </nav>
+
+      <div class="ov__stack">
+        <!-- Dictado: la consulta se escribe hablando y marca el odontograma. -->
+        <div class="ov__view is-active" data-view="dictado" data-ov-dictado data-state="ready">
+          <header class="ov__head">
+            <span class="ov__avatar">LM</span>
+            <div>
+              <strong>{copy.patient}</strong>
+              <small>{copy.visit_}</small>
+            </div>
+            <span class="ov__status ov__status--ready">
+              <Icon name="check" size={12} />
+              {copy.ready}
+            </span>
+            <span class="ov__status ov__status--live"><i></i>{copy.listening} <b data-ov-timer>00:00</b></span>
+          </header>
+
+          <div class="ov__voice">
+            <button type="button" class="ov__mic" aria-label={copy.dictateAria} data-ov-mic>
+              <Icon name="mic" size={20} />
+            </button>
+            <div class="ov__wave" aria-hidden="true">
+              {wave.map((h, i) => <i style={`--h: ${h}%; --d: ${(i % 7) * 0.09}s`} />)}
+            </div>
+            <span class="ov__mic-label">{copy.dictate}</span>
+          </div>
+
+          <div class="ov__transcript" aria-live="polite">
+            <p>{copy.line1}</p>
+            <p class="ov__last" data-ov-line data-text={copy.line2}>{copy.line2}</p>
+          </div>
+
+          <div class="ov__chart">
+            <p class="ov__label">{copy.quadrant}</p>
+            <ol class="ov__teeth">
+              {
+                teeth.map((n) => (
+                  <li class:list={{ 'is-prev': n === 37, 'is-now': n === 36 }} data-tooth={n}>
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <rect x="1" y="1" width="18" height="18" rx="3" />
+                      <rect class="ov__occ" x="6.5" y="6.5" width="7" height="7" rx="1.2" />
+                      <path d="M1.9 1.9 6.5 6.5M18.1 1.9 13.5 6.5M1.9 18.1l4.6-4.6m11.6 4.6-4.6-4.6" />
+                    </svg>
+                    <span>{n}</span>
+                  </li>
+                ))
+              }
+            </ol>
+            <div class="ov__legend">
+              <span class="ov__finding is-shown" data-ov-finding>
+                {copy.tooth} 36 · {copy.finding}
+              </span>
+              <span class="ov__key"><i class="now"></i>{copy.legendNow}</span>
+              <span class="ov__key"><i class="prev"></i>{copy.legendPrev}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historia clínica aprobada: inmutable, con su huella y lista para cobrar. -->
+        <div class="ov__view" data-view="historia">
+          <div class="ov__doc">
+            <header class="ov__doc-head">
+              <span class="ov__doc-icon"><Icon name="file" size={18} /></span>
+              <div>
+                <strong>{copy.docTitle} · {copy.patient}</strong>
+                <small>{copy.docDate}</small>
+              </div>
+            </header>
+            <dl class="ov__rows">
+              {
+                copy.rows.map(([k, v]) => (
+                  <div>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <div class="ov__signed">
+              <span class="ov__badge"><Icon name="shield" size={14} /> {copy.signed}</span>
+              <code>{copy.hash} · 9f3a…c21e</code>
+            </div>
+          </div>
+          <div class="ov__actions">
+            <span class="ov__btn ov__btn--ghost"><Icon name="mail" size={15} /> {copy.sendPdf}</span>
+            <span class="ov__btn ov__btn--primary"><Icon name="dollar" size={15} /> {copy.charge} $ 180.000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<script>
+  // El carrusel puede repetir la tarjeta: cada copia maneja sus propios controles.
+  document.querySelectorAll<HTMLElement>('[data-odontovoz]').forEach((root) => {
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-ov-tabs] button');
+    const views = root.querySelectorAll<HTMLElement>('.ov__view');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+        views.forEach((v) => v.classList.toggle('is-active', v.dataset.view === tab.dataset.view));
+      });
+    });
+
+    // Dictado de ejemplo: la última frase se escribe palabra por palabra mientras la onda se mueve;
+    // al nombrar la 36, el odontograma la marca en coral.
+    const dictado = root.querySelector<HTMLElement>('[data-ov-dictado]');
+    const mic = root.querySelector<HTMLButtonElement>('[data-ov-mic]');
+    const line = root.querySelector<HTMLElement>('[data-ov-line]');
+    const timer = root.querySelector<HTMLElement>('[data-ov-timer]');
+    const tooth = root.querySelector<HTMLElement>('[data-tooth="36"]');
+    const finding = root.querySelector<HTMLElement>('[data-ov-finding]');
+    if (!dictado || !mic || !line) return;
+
+    const words = (line.dataset.text ?? '').split(' ');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timers: number[] = [];
+
+    const finish = () => {
+      line.textContent = line.dataset.text ?? '';
+      tooth?.classList.add('is-now');
+      finding?.classList.add('is-shown');
+      dictado.dataset.state = 'ready';
+    };
+
+    mic.addEventListener('click', () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      if (reduce) return finish();
+      dictado.dataset.state = 'live';
+      line.textContent = '';
+      tooth?.classList.remove('is-now');
+      finding?.classList.remove('is-shown');
+      let seconds = 0;
+      const step = 260;
+      words.forEach((word, i) => {
+        timers.push(
+          window.setTimeout(() => {
+            line.textContent = words.slice(0, i + 1).join(' ');
+            if (/36/.test(word)) {
+              tooth?.classList.add('is-now');
+              finding?.classList.add('is-shown');
+            }
+            if (i % 2 === 0 && timer) timer.textContent = `00:${String(++seconds).padStart(2, '0')}`;
+          }, 500 + i * step),
+        );
+      });
+      timers.push(window.setTimeout(finish, 500 + words.length * step + 700));
+    });
+  });
+</script>
+
+<style>
+  /* OdontoVoz: tarjeta en el azul marino de la marca con la curva de su elemento gráfico,
+     y la plataforma en «Serena minimal»: porcelana, hojas blancas, sombra suave y coral solo para la voz. */
+  .showcase--odontovoz {
+    --ov-brand: #0b2d6b;
+    --ov-accion: #1a63d6;
+    --ov-apoyo: #b3d9ff;
+    --ov-voz: #e4533f;
+    --ov-voz-ink: #b43a27;
+    --ov-voz-bg: #fdede9;
+    --ov-bg: #f5f8fc;
+    --ov-surface: #fff;
+    --ov-surface-2: #f0f3f8;
+    --ov-line: #e6eaf1;
+    --ov-text: #0f1c33;
+    --ov-dim: #4b5563;
+    --ov-faint: #667186;
+    --ov-ok: #157244;
+    --ov-ok-bg: #e7f5ec;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(120% 90% at 110% 120%, rgb(46 139 255 / 0.45), transparent 55%),
+      radial-gradient(70% 60% at 100% 100%, rgb(179 217 255 / 0.18), transparent 60%),
+      linear-gradient(155deg, #0b2d6b, #08214f 55%, #061736);
+  }
+  /* Curva del elemento gráfico del tablero de marca. */
+  .showcase--odontovoz::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -30%;
+    bottom: -75%;
+    width: 110%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgb(179 217 255 / 0.14);
+    box-shadow:
+      0 0 0 60px rgb(46 139 255 / 0.05),
+      0 0 0 120px rgb(46 139 255 / 0.035);
+    pointer-events: none;
+  }
+  .showcase--odontovoz .showcase__tag {
+    background: rgb(46 139 255 / 0.18);
+    color: var(--ov-apoyo);
+  }
+  .showcase--odontovoz .showcase__brand img {
+    height: clamp(34px, 5vw, 46px);
+  }
+  .showcase--odontovoz .showcase__list :global(svg) {
+    color: #6fb2ff;
+  }
+  .showcase--odontovoz .showcase__visual {
+    --accent: #2e8bff;
+  }
+  .showcase--odontovoz .mock-tabs button[aria-pressed='true'] {
+    background: rgb(46 139 255 / 0.3);
+  }
+
+  /* Ventana de la plataforma: menú lateral azul marino y área de trabajo en porcelana. */
+  .ov {
+    position: relative;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--ov-bg);
+    color: var(--ov-text);
+    font-family: 'Plus Jakarta Sans Variable', var(--font);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.12),
+      0 30px 60px -24px rgb(0 0 0 / 0.6);
+  }
+  .ov__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 0;
+    background: var(--ov-brand);
+    color: #b4c6e6;
+  }
+  .ov__mark {
+    width: 28px;
+    height: auto;
+    margin-bottom: 12px;
+  }
+  .ov__nav {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .ov__nav.is-active {
+    background: rgb(255 255 255 / 0.13);
+    color: #fff;
+  }
+
+  .ov__stack {
+    display: grid;
+    min-width: 0;
+  }
+  .ov__view {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    transition:
+      opacity 0.4s var(--ease-out),
+      transform 0.5s var(--ease-out),
+      visibility 0.4s;
+  }
+  .ov__view:not(.is-active) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+  }
+
+  .ov__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ov__head div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .ov__head strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .ov__head small {
+    font-size: 0.7rem;
+    color: var(--ov-faint);
+  }
+  .ov__avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e9f1fe;
+    color: var(--ov-accion);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .ov__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ov__status--ready {
+    background: var(--ov-ok-bg);
+    color: var(--ov-ok);
+  }
+  .ov__status--live {
+    background: var(--ov-voz-bg);
+    color: var(--ov-voz-ink);
+  }
+  .ov__status--live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ov-voz);
+    animation: ov-pulse 1.4s ease-out infinite;
+  }
+  .ov__status--live b {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  [data-state='ready'] .ov__status--live,
+  [data-state='live'] .ov__status--ready {
+    display: none;
+  }
+  @keyframes ov-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(228 83 63 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+
+  /* Botón de voz y onda: coral, el color que en OdontoVoz solo usa la voz. */
+  .ov__voice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: var(--ov-surface);
+    box-shadow:
+      0 1px 2px rgb(15 28 51 / 0.05),
+      0 8px 24px -8px rgb(15 28 51 / 0.12);
+  }
+  .ov__mic {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ov-voz);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 16px -6px rgb(228 83 63 / 0.7);
+    transition: transform 0.2s ease;
+  }
+  .ov__mic:hover {
+    transform: scale(1.06);
+  }
+  .ov__mic:focus-visible {
+    outline: 2px solid var(--ov-voz);
+    outline-offset: 3px;
+  }
+  [data-state='live'] .ov__mic {
+    animation: ov-pulse 1.4s ease-out infinite;
+  }
+  .ov__wave {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 3px;
+    height: 34px;
+    min-width: 0;
+  }
+  .ov__wave i {
+    flex: 1;
+    max-width: 4px;
+    height: calc(var(--h) * 0.45);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--ov-voz) 35%, #fff);
+    transition: height 0.3s ease;
+  }
+  [data-state='live'] .ov__wave i {
+    height: var(--h);
+    background: var(--ov-voz);
+    animation: ov-wave 0.9s ease-in-out var(--d) infinite alternate;
+  }
+  @keyframes ov-wave {
+    from {
+      transform: scaleY(0.35);
+    }
+  }
+  .ov__mic-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ov-voz-ink);
+  }
+  [data-state='live'] .ov__mic-label {
+    display: none;
+  }
+
+  .ov__transcript {
+    display: grid;
+    gap: 6px;
+    padding: 0 4px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ov-dim);
+  }
+  .ov__transcript p {
+    margin: 0;
+  }
+  .ov__last {
+    min-height: 2lh;
+    color: var(--ov-voz-ink);
+    font-weight: 600;
+  }
+  [data-state='live'] .ov__last::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: var(--ov-voz);
+    animation: ov-caret 0.8s steps(1) infinite;
+  }
+  @keyframes ov-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Odontograma de cinco superficies por diente. */
+  .ov__chart {
+    padding: 12px 14px 14px;
+    border-radius: 18px;
+    background: var(--ov-surface);
+    box-shadow:
+      0 1px 2px rgb(15 28 51 / 0.05),
+      0 8px 24px -8px rgb(15 28 51 / 0.12);
+  }
+  .ov__label {
+    margin: 0 0 10px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ov-faint);
+  }
+  .ov__teeth {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+  .ov__teeth li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--ov-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .ov__teeth svg {
+    width: 100%;
+    max-width: 30px;
+    fill: var(--ov-surface-2);
+    stroke: #a9b5c7;
+    stroke-width: 1;
+  }
+  .ov__occ {
+    transition:
+      fill 0.3s ease,
+      transform 0.3s ease;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  .ov__teeth .is-prev .ov__occ {
+    fill: var(--ov-accion);
+    stroke: var(--ov-accion);
+  }
+  .ov__teeth .is-now .ov__occ {
+    fill: var(--ov-voz);
+    stroke: var(--ov-voz);
+    animation: ov-pop 0.45s var(--ease-out);
+  }
+  .ov__teeth .is-now span {
+    color: var(--ov-voz-ink);
+  }
+  @keyframes ov-pop {
+    40% {
+      transform: scale(1.35);
+    }
+  }
+  .ov__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 12px;
+    font-size: 0.66rem;
+    color: var(--ov-dim);
+  }
+  .ov__finding {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--ov-voz-bg);
+    color: var(--ov-voz-ink);
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(3px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+  .ov__finding.is-shown {
+    opacity: 1;
+    transform: none;
+  }
+  .ov__key {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ov__key i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+  .ov__key .now {
+    background: var(--ov-voz);
+  }
+  .ov__key .prev {
+    background: var(--ov-accion);
+  }
+
+  /* Historia clínica aprobada */
+  .ov__doc {
+    flex: 1;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--ov-surface);
+    box-shadow:
+      0 1px 2px rgb(15 28 51 / 0.05),
+      0 8px 24px -8px rgb(15 28 51 / 0.12);
+  }
+  .ov__doc-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ov-line);
+  }
+  .ov__doc-head div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .ov__doc-head strong {
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+  .ov__doc-head small {
+    font-size: 0.7rem;
+    color: var(--ov-faint);
+  }
+  .ov__doc-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: #e9f1fe;
+    color: var(--ov-accion);
+  }
+  .ov__rows {
+    display: grid;
+    margin: 4px 0 0;
+  }
+  .ov__rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--ov-line);
+    font-size: 0.76rem;
+  }
+  .ov__rows dt {
+    color: var(--ov-faint);
+  }
+  .ov__rows dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ov__signed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ov__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--ov-ok-bg);
+    color: var(--ov-ok);
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+  .ov__signed code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.62rem;
+    color: var(--ov-faint);
+  }
+  .ov__actions {
+    display: flex;
+    gap: 8px;
+  }
+  .ov__btn {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ov__btn--ghost {
+    background: var(--ov-surface);
+    color: var(--ov-text);
+    box-shadow: inset 0 0 0 1px #d8dfe9;
+  }
+  .ov__btn--primary {
+    background: var(--ov-accion);
+    color: #fff;
+  }
+
+  @media (max-width: 480px) {
+    .ov {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ov__rail {
+      display: none;
+    }
+    .ov__view {
+      padding: 12px;
+    }
+    .ov__head small {
+      display: none;
+    }
+    .ov__mic-label {
+      display: none;
+    }
+    .ov__teeth {
+      gap: 3px;
+    }
+    .ov__actions {
+      flex-direction: column;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ov__view,
+    .ov__occ,
+    .ov__finding,
+    .ov__mic {
+      transition: none;
+    }
+    .ov__status--live i,
+    .ov__teeth .is-now .ov__occ {
+      animation: none;
+    }
+  }
+</style>

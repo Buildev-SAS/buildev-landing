@@ -1,0 +1,705 @@
+---
+import Icon from '../Icon.astro';
+import '@fontsource/fira-sans/400.css';
+import '@fontsource/fira-sans/500.css';
+import '@fontsource/fira-sans/600.css';
+import '@fontsource/fira-sans/700.css';
+import { getLang } from '../../i18n';
+
+// Pila: inventario, ventas, caja y costos de marca blanca. Diseño de la plataforma (pila/src/app/globals.css):
+// verde bosque, lima de énfasis, marfil cálido, «hoja enmarcada» sin sombra y Fira Sans.
+const lang = getLang(Astro.url);
+
+const copy = {
+  es: {
+    tag: 'Plataforma web · App móvil',
+    lead: 'Inventario, ventas, caja y costos para negocios que producen y venden: tostadoras de café, panaderías, talleres y tiendas. Cada venta descuenta el inventario sola, la caja se cuadra con arqueo y el balance del mes dice si ganaste o perdiste.',
+    visit: 'Visitar pila.buildev.co',
+    soon: 'Muy pronto en Google Play',
+    tabsAria: 'Pantallas de Pila',
+    tabHome: 'Inicio',
+    tabSale: 'Nueva venta',
+    business: 'Panadería La Espiga',
+    synced: 'Al día',
+    hello: 'Hola, Camila',
+    today: 'Panadería La Espiga · hoy',
+    soldToday: 'vendido hoy',
+    cash: 'Caja abierta',
+    cashBase: 'Base',
+    receivable: 'Cartera',
+    pending: 'pendientes',
+    clients: 'Clientes',
+    active: 'activos',
+    products: 'Productos',
+    inCatalog: 'en catálogo',
+    left: 'Quedan',
+    unit: 'und',
+    total: 'Total',
+    register: 'Registrar venta',
+    registered: 'Venta registrada · inventario al día',
+    add: 'Agregar',
+    remove: 'Quitar',
+  },
+  en: {
+    tag: 'Web platform · Mobile app',
+    lead: 'Inventory, sales, cash and costs for businesses that make and sell: coffee roasters, bakeries, workshops and shops. Every sale updates the inventory on its own, the till is balanced with a cash count and the monthly report tells you whether you made or lost money.',
+    visit: 'Visit pila.buildev.co',
+    soon: 'Coming soon to Google Play',
+    tabsAria: 'Pila screens',
+    tabHome: 'Home',
+    tabSale: 'New sale',
+    business: 'Panadería La Espiga',
+    synced: 'Synced',
+    hello: 'Hi, Camila',
+    today: 'Panadería La Espiga · today',
+    soldToday: 'sold today',
+    cash: 'Till open',
+    cashBase: 'Float',
+    receivable: 'Receivables',
+    pending: 'pending',
+    clients: 'Clients',
+    active: 'active',
+    products: 'Products',
+    inCatalog: 'in catalog',
+    left: 'Left',
+    unit: 'pcs',
+    total: 'Total',
+    register: 'Record sale',
+    registered: 'Sale recorded · inventory updated',
+    add: 'Add',
+    remove: 'Remove',
+  },
+}[lang];
+
+const features = {
+  es: [
+    'Inventario con kardex en kilos, libras o unidades',
+    'Ventas, abonos y cartera de cada cliente',
+    'Producción por lotes con merma y costo de cada lote',
+    'Caja del día con arqueo de billetes y monedas',
+    'Balance del mes: ingresos, costos y utilidad',
+    'Con el nombre, el logo y el color de tu empresa',
+    'App móvil que sigue registrando aunque se caiga la señal',
+  ],
+  en: [
+    'Inventory ledger in kilos, pounds or units',
+    'Sales, partial payments and receivables per client',
+    'Batch production with shrinkage and cost per batch',
+    'Daily till with a bill-and-coin cash count',
+    'Monthly report: revenue, costs and profit',
+    'With your company’s name, logo and color',
+    'Mobile app that keeps recording even when the signal drops',
+  ],
+}[lang];
+
+// Siempre pesos colombianos; en inglés solo cambia el separador de miles.
+const locale = lang === 'en' ? 'en-US' : 'es-CO';
+const pesos = (n: number) => (lang === 'en' ? '$' : '$ ') + n.toLocaleString(locale);
+
+const soldToday = 147600;
+const cash = 271600;
+// Productos de la venta de ejemplo: cada uno con su precio y lo que hay en inventario.
+const products = [
+  { name: { es: 'Pan tajado', en: 'Sliced bread' }, price: 6600, stock: 24, qty: 1 },
+  { name: { es: 'Café molido 500 g', en: 'Ground coffee 500 g' }, price: 18000, stock: 12, qty: 1 },
+  { name: { es: 'Torta de chocolate', en: 'Chocolate cake' }, price: 35000, stock: 4, qty: 0 },
+  { name: { es: 'Almojábanas × 6', en: 'Cheese rolls × 6' }, price: 9000, stock: 30, qty: 0 },
+].map((p) => ({ ...p, name: p.name[lang] }));
+const saleTotal = products.reduce((s, p) => s + p.price * p.qty, 0);
+---
+
+<article class="showcase showcase--pila">
+  <div class="showcase__copy">
+    <span class="showcase__tag"><Icon name="box" size={16} /> {copy.tag}</span>
+    <h3 class="showcase__brand">
+      <img src="/pila-white.webp" alt="Pila" width="298" height="119" />
+    </h3>
+    <p class="showcase__lead">
+      {copy.lead}
+    </p>
+    <ul class="showcase__list">
+      {
+        features.map((f) => (
+          <li>
+            <Icon name="check" size={18} /> {f}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="showcase__actions">
+      <a href="https://pila.buildev.co" target="_blank" rel="noopener" class="btn btn--primary">
+        {copy.visit} <Icon name="external" size={17} />
+      </a>
+      <!-- Cuando la app esté publicada, cambiar por el sello de Google Play con el enlace (como en Rentablo). -->
+      <span class="pl-soon">
+        <Icon name="phone" size={16} />
+        {copy.soon}
+      </span>
+    </div>
+  </div>
+
+  <div class="showcase__visual" data-pila data-locale={lang === 'en' ? locale : undefined}>
+    <div class="mock-tabs" role="group" aria-label={copy.tabsAria} data-pl-tabs>
+      <button type="button" data-view="inicio" aria-pressed="true">
+        <Icon name="growth" size={15} />
+        {copy.tabHome}
+      </button>
+      <button type="button" data-view="venta" aria-pressed="false">
+        <Icon name="dollar" size={15} />
+        {copy.tabSale}
+      </button>
+    </div>
+
+    <!-- Hoja enmarcada: marco marfil, barra con la marca y el trabajo en una hoja blanca. -->
+    <div class="pl">
+      <header class="pl__bar">
+        <svg class="pl__logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#12211b"></rect>
+          <rect x="21" y="15" width="22" height="8" rx="4" fill="#c7f447"></rect>
+          <rect x="15.5" y="27.5" width="33" height="8" rx="4" fill="#f5f1e9"></rect>
+          <rect x="14.5" y="40" width="35" height="8" rx="4" fill="#f5f1e9"></rect>
+        </svg>
+        <div>
+          <strong>{copy.business}</strong>
+          <small data-pl-title>{copy.tabHome}</small>
+        </div>
+        <span class="pl__sync"><Icon name="cloud" size={13} /> {copy.synced}</span>
+        <span class="pl__avatar">C</span>
+      </header>
+
+      <div class="pl__stack">
+        <div class="pl__view is-active" data-view="inicio">
+          <div class="pl__hero">
+            <strong>{copy.hello}</strong>
+            <small>{copy.today}</small>
+            <p><b data-pl-sold>{pesos(soldToday)}</b> {copy.soldToday}</p>
+          </div>
+          <div class="pl__stats">
+            <div>
+              <span class="pl__ico pl__ico--ok"><Icon name="dollar" size={15} /></span>
+              <small>{copy.cash}</small>
+              <b data-pl-cash>{pesos(cash)}</b>
+              <em>{copy.cashBase} {pesos(150000)}</em>
+            </div>
+            <div>
+              <span class="pl__ico pl__ico--warn"><Icon name="receipt" size={15} /></span>
+              <small>{copy.receivable}</small>
+              <b>{pesos(294900)}</b>
+              <em>15 {copy.pending}</em>
+            </div>
+            <div>
+              <span class="pl__ico pl__ico--lime"><Icon name="users" size={15} /></span>
+              <small>{copy.clients}</small>
+              <b>14</b>
+              <em>{copy.active}</em>
+            </div>
+            <div>
+              <span class="pl__ico"><Icon name="box" size={15} /></span>
+              <small>{copy.products}</small>
+              <b>{products.length}</b>
+              <em>{copy.inCatalog}</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl__view" data-view="venta">
+          <ul class="pl__products">
+            {
+              products.map((p) => (
+                <li data-pl-product data-price={p.price} data-stock={p.stock} data-qty={p.qty}>
+                  <div>
+                    <strong>{p.name}</strong>
+                    <small>
+                      {pesos(p.price)} · {copy.left} <span data-pl-stock>{p.stock - p.qty}</span> {copy.unit}
+                    </small>
+                  </div>
+                  <span class="pl__qty">
+                    <button type="button" aria-label={`${copy.remove}: ${p.name}`} data-pl-minus>
+                      −
+                    </button>
+                    <b data-pl-qty>{p.qty}</b>
+                    <button type="button" aria-label={`${copy.add}: ${p.name}`} data-pl-plus>
+                      +
+                    </button>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="pl__total">
+            <span>{copy.total}</span>
+            <b data-pl-total>{pesos(saleTotal)}</b>
+          </div>
+          <button type="button" class="pl__register" data-pl-register>
+            <Icon name="check" size={16} />
+            {copy.register}
+          </button>
+          <p class="pl__toast" role="status" data-pl-toast data-text={copy.registered}></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<script>
+  // El formato de los pesos sigue el idioma de la página (data-locale solo existe en inglés).
+  const pesos = (n: number, locale?: string) => (locale ? '$' : '$ ') + Math.round(n).toLocaleString(locale ?? 'es-CO');
+
+  // El carrusel puede repetir la tarjeta: cada copia maneja sus propios controles.
+  document.querySelectorAll<HTMLElement>('[data-pila]').forEach((root) => {
+    const locale = root.dataset.locale;
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-pl-tabs] button');
+    const views = root.querySelectorAll<HTMLElement>('.pl__view');
+    const title = root.querySelector<HTMLElement>('[data-pl-title]');
+
+    const show = (view: string) => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.view === view)));
+      views.forEach((v) => v.classList.toggle('is-active', v.dataset.view === view));
+      const tab = [...tabs].find((t) => t.dataset.view === view);
+      if (title && tab) title.textContent = tab.textContent?.trim() ?? '';
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => show(tab.dataset.view!)));
+
+    // Nueva venta: cada unidad que se agrega sale del inventario (como el kardex de Pila);
+    // al registrarla, suma a lo vendido hoy y entra a la caja.
+    const lines = [...root.querySelectorAll<HTMLElement>('[data-pl-product]')];
+    const total = root.querySelector<HTMLElement>('[data-pl-total]');
+    const sold = root.querySelector<HTMLElement>('[data-pl-sold]');
+    const cash = root.querySelector<HTMLElement>('[data-pl-cash]');
+    const register = root.querySelector<HTMLButtonElement>('[data-pl-register]');
+    const toast = root.querySelector<HTMLElement>('[data-pl-toast]');
+    let soldToday = 147600;
+    let cashNow = 271600;
+
+    const saleTotal = () => lines.reduce((s, l) => s + Number(l.dataset.price) * Number(l.dataset.qty), 0);
+    const render = () => {
+      lines.forEach((l) => {
+        const qty = Number(l.dataset.qty);
+        l.querySelector('[data-pl-qty]')!.textContent = String(qty);
+        l.querySelector('[data-pl-stock]')!.textContent = String(Number(l.dataset.stock) - qty);
+        l.querySelector<HTMLButtonElement>('[data-pl-minus]')!.disabled = qty === 0;
+        l.querySelector<HTMLButtonElement>('[data-pl-plus]')!.disabled = qty >= Number(l.dataset.stock);
+        l.classList.toggle('is-picked', qty > 0);
+      });
+      if (total) total.textContent = pesos(saleTotal(), locale);
+      if (register) register.disabled = saleTotal() === 0;
+    };
+
+    lines.forEach((l) => {
+      const change = (d: number) => {
+        const qty = Math.min(Math.max(Number(l.dataset.qty) + d, 0), Number(l.dataset.stock));
+        l.dataset.qty = String(qty);
+        if (toast) toast.textContent = '';
+        render();
+      };
+      l.querySelector('[data-pl-plus]')?.addEventListener('click', () => change(1));
+      l.querySelector('[data-pl-minus]')?.addEventListener('click', () => change(-1));
+    });
+
+    register?.addEventListener('click', () => {
+      const amount = saleTotal();
+      if (!amount) return;
+      soldToday += amount;
+      cashNow += amount;
+      lines.forEach((l) => {
+        // Lo vendido ya salió del inventario: queda como existencia nueva.
+        l.dataset.stock = String(Number(l.dataset.stock) - Number(l.dataset.qty));
+        l.dataset.qty = '0';
+      });
+      if (sold) sold.textContent = pesos(soldToday, locale);
+      if (cash) cash.textContent = pesos(cashNow, locale);
+      if (toast) toast.textContent = toast.dataset.text ?? '';
+      render();
+    });
+    render();
+  });
+</script>
+
+<style>
+  /* Pila: la tarjeta en el verde bosque de la marca con el resplandor lima de su ficha,
+     y la plataforma como «hoja enmarcada»: marco marfil, hoja blanca cálida, borde de 1px y sin sombra. */
+  .showcase--pila {
+    --pl-ink: #12211b;
+    --pl-lime: #c7f447;
+    --pl-bg: #f5f1e9;
+    --pl-surface: #fffdf8;
+    --pl-surface-2: #faf7f0;
+    --pl-border: #e7e1d5;
+    --pl-text: #12211b;
+    --pl-dim: #43504a;
+    --pl-faint: #5f6c65;
+    --pl-brand: #5a752d;
+    --pl-ok: #13753a;
+    --pl-ok-bg: #e6f5e9;
+    --pl-warn: #a15207;
+    --pl-warn-bg: #fcf0d9;
+    background:
+      radial-gradient(55% 50% at 80% 25%, rgb(199 244 71 / 0.13), transparent 70%),
+      radial-gradient(60% 60% at 0% 0%, rgb(46 125 87 / 0.25), transparent 65%),
+      linear-gradient(160deg, #1d3a2b, #12241b 55%, #0b1610);
+  }
+  .showcase--pila .showcase__tag {
+    background: rgb(199 244 71 / 0.14);
+    color: var(--pl-lime);
+  }
+  .showcase--pila .showcase__brand img {
+    height: clamp(44px, 6vw, 56px);
+  }
+  .showcase--pila .showcase__list :global(svg) {
+    color: var(--pl-lime);
+  }
+  /* Sello «Muy pronto en Google Play»: mismo alto que el botón, con borde punteado lima. */
+  .pl-soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px dashed rgb(199 244 71 / 0.45);
+    color: rgb(255 255 255 / 0.85);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .pl-soon :global(svg) {
+    color: var(--pl-lime);
+  }
+  @media (max-width: 480px) {
+    .pl-soon {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  .showcase--pila .showcase__visual {
+    --accent: #c7f447;
+  }
+  .showcase--pila .mock-tabs button[aria-pressed='true'] {
+    background: rgb(199 244 71 / 0.22);
+  }
+
+  .pl {
+    position: relative;
+    overflow: hidden;
+    padding: 10px;
+    border-radius: 22px;
+    background: var(--pl-bg);
+    color: var(--pl-text);
+    font-family: 'Fira Sans', var(--font);
+    font-variant-numeric: tabular-nums;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 30px 60px -24px rgb(0 0 0 / 0.65);
+  }
+  .pl__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 12px;
+  }
+  .pl__logo {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+  }
+  .pl__bar div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .pl__bar strong {
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pl__bar small {
+    font-size: 0.72rem;
+    color: var(--pl-faint);
+  }
+  .pl__sync {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #b9dcc2;
+    background: var(--pl-ok-bg);
+    color: var(--pl-ok);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .pl__avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f4fbd5;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .pl__stack {
+    display: grid;
+  }
+  .pl__view {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--pl-border);
+    background: var(--pl-surface);
+    transition:
+      opacity 0.4s var(--ease-out),
+      transform 0.5s var(--ease-out),
+      visibility 0.4s;
+  }
+  .pl__view:not(.is-active) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+  }
+
+  .pl__hero {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: linear-gradient(150deg, #1f3329, var(--pl-ink));
+    color: var(--pl-bg);
+    line-height: 1.3;
+  }
+  .pl__hero strong {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .pl__hero small {
+    font-size: 0.74rem;
+    color: rgb(245 241 233 / 0.7);
+  }
+  .pl__hero p {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    font-size: 0.78rem;
+    color: rgb(245 241 233 / 0.75);
+  }
+  .pl__hero b {
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--pl-lime);
+  }
+
+  .pl__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pl__stats div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--pl-border);
+    background: var(--pl-surface-2);
+    line-height: 1.3;
+  }
+  .pl__stats small {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--pl-dim);
+  }
+  .pl__stats b,
+  .pl__stats em {
+    grid-column: 1 / -1;
+  }
+  .pl__stats b {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .pl__stats em {
+    font-size: 0.68rem;
+    font-style: normal;
+    color: var(--pl-faint);
+  }
+  .pl__ico {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #ebe6da;
+    color: var(--pl-dim);
+  }
+  .pl__ico--ok {
+    background: var(--pl-ok-bg);
+    color: var(--pl-ok);
+  }
+  .pl__ico--warn {
+    background: var(--pl-warn-bg);
+    color: var(--pl-warn);
+  }
+  .pl__ico--lime {
+    background: #f4fbd5;
+    color: var(--pl-brand);
+  }
+
+  /* Nueva venta */
+  .pl__products {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+  .pl__products li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--pl-border);
+    background: var(--pl-surface);
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .pl__products li.is-picked {
+    border-color: #b6d36a;
+    background: #fbfdf0;
+  }
+  .pl__products div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .pl__products strong {
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pl__products small {
+    font-size: 0.7rem;
+    color: var(--pl-faint);
+  }
+  .pl__qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .pl__qty b {
+    min-width: 22px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .pl__qty button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--pl-border);
+    background: var(--pl-surface-2);
+    color: var(--pl-text);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .pl__qty button[data-pl-plus] {
+    border-color: var(--pl-lime);
+    background: var(--pl-lime);
+  }
+  .pl__qty button:hover:not(:disabled) {
+    border-color: var(--pl-ink);
+  }
+  .pl__qty button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .pl__qty button:focus-visible,
+  .pl__register:focus-visible {
+    outline: 2px solid var(--pl-ink);
+    outline-offset: 2px;
+  }
+  .pl__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 4px 4px 0;
+    font-size: 0.8rem;
+    color: var(--pl-dim);
+  }
+  .pl__total b {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--pl-text);
+  }
+  .pl__register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--pl-ink);
+    color: var(--pl-surface);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  .pl__register:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .pl__toast {
+    min-height: 1.2em;
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--pl-ok);
+  }
+
+  @media (max-width: 480px) {
+    .pl__sync,
+    .pl__avatar {
+      display: none;
+    }
+    .pl__hero b {
+      font-size: 1.45rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pl__view,
+    .pl__products li {
+      transition: none;
+    }
+  }
+</style>

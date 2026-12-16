@@ -3,6 +3,9 @@ import Icon, { type IconName } from './Icon.astro';
 import Stripes from './Stripes.astro';
 import Agendorio from './projects/Agendorio.astro';
 import Rentablo from './projects/Rentablo.astro';
+import OdontoVoz from './projects/OdontoVoz.astro';
+import Ciolix from './projects/Ciolix.astro';
+import Pila from './projects/Pila.astro';
 import '../styles/showcase.css';
 import { getLang } from '../i18n';
 
@@ -43,6 +46,9 @@ const copy = {
 const projects: { id: string; name: string; type: string; icon: IconName; color: string; Card: typeof Agendorio }[] = [
   { id: 'agendorio', name: 'Agendorio', type: copy.saas, icon: 'calendar', color: '#1c252d', Card: Agendorio },
   { id: 'rentablo', name: 'Rentablo', type: copy.mobile, icon: 'phone', color: '#0f4d45', Card: Rentablo },
+  { id: 'odontovoz', name: 'OdontoVoz', type: copy.saas, icon: 'mic', color: '#0b2d6b', Card: OdontoVoz },
+  { id: 'ciolix', name: 'Ciolix', type: copy.saas, icon: 'receipt', color: '#3b34c4', Card: Ciolix },
+  { id: 'pila', name: 'Pila', type: copy.saas, icon: 'box', color: '#12211b', Card: Pila },
 ];
 
 // El carrusel da la vuelta y muestra un proyecto a cada lado del activo;

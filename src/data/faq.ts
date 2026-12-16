@@ -19,7 +19,7 @@ export const faqGroups: Record<Lang, FaqGroup[]> = {
         },
         {
           q: '¿Qué productos propios ha desarrollado BUILDEV?',
-          a: 'Tenemos dos productos en producción: Agendorio, una plataforma SaaS de agendamiento en línea para barberías, salones de belleza, consultorios, gimnasios y estudios; y Rentablo, una app móvil para Android que reparte cada venta entre insumos, sueldo y utilidad para independientes y negocios de servicios.',
+          a: 'Tenemos cinco productos en producción: Agendorio, una plataforma SaaS de agendamiento en línea para barberías, salones de belleza, consultorios, gimnasios y estudios; Rentablo, una app móvil para Android que reparte cada venta entre insumos, sueldo y utilidad; OdontoVoz, historia clínica por voz para consultorios odontológicos; Ciolix, que automatiza la causación contable de compras desde las facturas de la DIAN hasta SIIGO; y Pila, inventario, ventas, caja y costos para negocios que producen y venden.',
         },
       ],
     },
@@ -84,7 +84,7 @@ export const faqGroups: Record<Lang, FaqGroup[]> = {
         },
         {
           q: 'What products has BUILDEV built in-house?',
-          a: 'We have two products in production: Agendorio, an online scheduling SaaS platform for barbershops, beauty salons, medical and professional offices, gyms and studios; and Rentablo, an Android mobile app that splits each sale into supplies, salary and profit for freelancers and service businesses.',
+          a: 'We have five products in production: Agendorio, an online scheduling SaaS platform for barbershops, beauty salons, medical and professional offices, gyms and studios; Rentablo, an Android mobile app that splits each sale into supplies, salary and profit; OdontoVoz, voice-driven clinical records for dental practices; Ciolix, which automates purchase bookkeeping from DIAN e-invoices to SIIGO; and Pila, inventory, sales, cash and costs for businesses that make and sell.',
         },
       ],
     },
